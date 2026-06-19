@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德州扑克app · 知识库说明页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f7f5f0;
+            font-family: 'Georgia', 'Times New Roman', 'Noto Serif SC', serif;
+            color: #2e2b27;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+
+        .page {
+            max-width: 880px;
+            margin: 0 auto;
+            background-color: #fcfaf7;
+            border-radius: 24px;
+            padding: 2.8rem 2.2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 4px rgba(0, 0, 0, 0.03);
+            border: 1px solid #ece6db;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .page {
+                padding: 2rem 1.2rem;
+                border-radius: 18px;
+            }
+        }
+
+        /* 标题区 */
+        .site-id {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #1f1b17;
+            border-bottom: 2px solid #ddd6cc;
+            padding-bottom: 0.65rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .site-id small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #7a7268;
+            margin-left: 0.2rem;
+        }
+
+        /* 介绍区 */
+        .hero-note {
+            background: #f3efe8;
+            border-left: 4px solid #b8a99a;
+            padding: 1.4rem 1.8rem;
+            border-radius: 0 14px 14px 0;
+            margin-bottom: 2.2rem;
+            font-size: 1.05rem;
+            color: #2f2a24;
+        }
+
+        .hero-note strong {
+            color: #4a3f35;
+            font-weight: 600;
+        }
+
+        /* 目录感卡片网格 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0 1.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd4;
+            border-radius: 16px;
+            padding: 1.4rem 1.5rem 1.6rem;
+            transition: box-shadow 0.15s;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #3b332c;
+            margin-bottom: 0.8rem;
+            border-left: 3px solid #bfaa93;
+            padding-left: 0.7rem;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: #3e3832;
+            margin-bottom: 0.6rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            font-size: 0.92rem;
+            padding: 0.25rem 0;
+            position: relative;
+            padding-left: 1.2rem;
+            color: #4a413a;
+        }
+
+        .info-card li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #9c8b7a;
+            font-weight: 700;
+        }
+
+        /* 引用块 / 提示框 */
+        .tip-box {
+            background: #f1ece4;
+            border: 1px dashed #c5b8a8;
+            border-radius: 16px;
+            padding: 1.3rem 1.8rem;
+            margin: 2rem 0 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .tip-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+            color: #7a6b5c;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .tip-text {
+            font-size: 0.97rem;
+            color: #3b342e;
+        }
+
+        .tip-text strong {
+            color: #4f3e30;
+        }
+
+        /* 说明文字段落 */
+        .explain-text {
+            margin: 1.6rem 0 2rem;
+        }
+
+        .explain-text p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .explain-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 嵌入链接样式 */
+        a {
+            color: #6d4f37;
+            text-decoration: none;
+            border-bottom: 1px solid #d6c9bc;
+            transition: border-color 0.15s, color 0.15s;
+            font-weight: 500;
+        }
+
+        a:hover {
+            color: #3d2b1c;
+            border-bottom-color: #9c826b;
+        }
+
+        /* 相关信息区 */
+        .related-area {
+            margin-top: 2.4rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e2d9ce;
+        }
+
+        .related-area h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d2822;
+            margin-bottom: 1rem;
+        }
+
+        .related-item {
+            background: #f8f4ee;
+            border-radius: 12px;
+            padding: 0.9rem 1.4rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.96rem;
+            color: #3d352e;
+            border-left: 3px solid #cfc0af;
+        }
+
+        .related-item strong {
+            color: #4f3e2f;
+        }
+
+        .faq-mini {
+            background: #f6f2eb;
+            border-radius: 14px;
+            padding: 1.1rem 1.5rem;
+            margin-top: 1.6rem;
+        }
+
+        .faq-mini dt {
+            font-weight: 600;
+            color: #3d332b;
+            margin-top: 0.8rem;
+            font-size: 0.98rem;
+        }
+
+        .faq-mini dt:first-of-type {
+            margin-top: 0;
+        }
+
+        .faq-mini dd {
+            margin-left: 0.6rem;
+            padding-left: 0.8rem;
+            border-left: 2px solid #d8cdbf;
+            color: #4a4038;
+            font-size: 0.93rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .footer-note {
+            margin-top: 2.2rem;
+            font-size: 0.85rem;
+            color: #7e7469;
+            text-align: center;
+            border-top: 1px solid #e5dbcf;
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- 标题 / 标识 -->
+    <div class="site-id">
+        📖 知识库 · 德州扑克app
+        <small>信息索引</small>
+    </div>
+
+    <!-- 介绍区 / 目录感说明 -->
+    <div class="hero-note">
+        <strong>快速识别</strong> —— 如果你正在寻找与德州扑克app相关的功能说明、使用场景或入门参考，这里整理了关键信息。本页作为集中入口，方便你了解 <a href="https://main-texaspokerapp.com">德州扑克app</a> 的主要定位与内容方向。
+    </div>
+
+    <!-- 网格卡片：目录感布局 -->
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>🔍 平台定位</h3>
+            <ul>
+                <li>面向德州扑克爱好者的移动端应用</li>
+                <li>提供牌局模拟与策略练习环境</li>
+                <li>聚焦规则学习与实战思维训练</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>📌 适用场景</h3>
+            <ul>
+                <li>新手了解基本规则与手牌强度</li>
+                <li>闲暇时进行短时对局练习</li>
+                <li>与朋友远程切磋、交流牌技</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>⚙️ 功能特点</h3>
+            <ul>
+                <li>简洁牌桌界面，快速开局</li>
+                <li>基础概率提示与底池计算</li>
+                <li>多玩家模式与单人练习模式</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>📖 内容参考</h3>
+            <p>规则说明、术语表、常见牌型解析等资料可在网站内查找，适合在游戏之余对照学习。</p>
+        </div>
+    </div>
+
+    <!-- 提示框 -->
+    <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <div class="tip-text">
+            <strong>提示：</strong> 本页为信息汇总页。如需直接使用应用或查阅完整文档，可前往 <a href="https://main-texaspokerapp.com">德州扑克app</a> 主页浏览详细内容。建议先了解基础牌型与下注轮次，有助于更快上手。
+        </div>
+    </div>
+
+    <!-- 说明区：从用户角度展开 -->
+    <div class="explain-text">
+        <p>
+            许多玩家在初次接触德州扑克时，往往对牌型大小、下注规则和策略思路感到陌生。这个网站围绕<a href="https://main-texaspokerapp.com">德州扑克app</a>整理了相应的知识条目，包括牌局流程、位置概念、底池赔率估算等实用内容。你可以把它当作一个随身参考，在打开应用前快速浏览要点，或在牌局间隙查阅不太确定的规则。
+        </p>
+        <p>
+            与传统的规则手册不同，这里的说明更侧重实际操作中的常见情况。例如，翻牌后听牌的概率如何计算，不同位置在翻前应该采取怎样的范围。这些内容并不复杂，但能帮助你更自信地参与牌局。如果你已经在使用<a href="https://main-texaspokerapp.com">德州扑克app</a>，这些资料可以作为补充阅读，加深对游戏逻辑的理解。
+        </p>
+    </div>
+
+    <!-- 相关信息区 + FAQ 摘要 -->
+    <div class="related-area">
+        <h2>相关信息</h2>
+        <div class="related-item">
+            <strong>▪ 常见牌型速查</strong> — 高牌、一对、两对、三条、顺子、同花、葫芦、四条、同花顺。可结合 app 内的牌型高亮功能对照记忆。
+        </div>
+        <div class="related-item">
+            <strong>▪ 下注轮次说明</strong> — 翻牌前、翻牌圈、转牌圈、河牌圈。每一轮的行动顺序与加注上限因游戏类型而异。
+        </div>
+        <div class="related-item">
+            <strong>▪ 位置与策略</strong> — 庄位（按钮）、小盲、大盲、枪口位等。越靠后的位置信息越多，入池范围可适当放宽。
+        </div>
+
+        <div class="faq-mini">
+            <dl>
+                <dt>❓ 这个网站和德州扑克app是什么关系？</dt>
+                <dd>该网站是围绕<a href="https://main-texaspokerapp.com">德州扑克app</a>建立的知识辅助页，提供规则解读、策略要点和常见问题，不直接替代应用本身。</dd>
+
+                <dt>❓ 内容是否适合完全零基础的用户？</dt>
+                <dd>适合。说明从基础概念开始，逐步扩展到常用策略，初学者可以先阅读牌型与流程部分。</dd>
+
+                <dt>❓ 是否有离线查看方式？</dt>
+                <dd>目前页面为在线形式，你可将重要内容摘录或截图保存。应用内的练习模式同样支持无网络环境。</dd>
+            </dl>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        知识参考 · 内容持续整理 · 如有疑问可查阅 <a href="https://main-texaspokerapp.com">德州扑克app</a> 中的帮助部分
+    </div>
+</div>
+</body>
+</html>
